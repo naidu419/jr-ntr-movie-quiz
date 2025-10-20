@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jr NTR Movie Quiz</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background:rgb(106, 161, 176);
+      margin: 0;
+      padding: 0;
+      text-align: center;
+      color:rgb(25, 25, 24);
+    }
+
+    .quiz-container {
+      max-width: 600px;
+      margin: 50px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow:black;
+    }
+
+    h1 {
+      color:rgb(173, 81, 124);
+    }
+
+    .question {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .options button {
+      background:rgb(95, 95, 137);
+      color: white;
+      border: none;
+      padding: 10px;
+      margin: 5px 0;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .options button:hover {
+      background: rgb(120, 210, 216);
+    }
+
+    #nextBtn {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background:rgb(4, 192, 4);
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      display: none;
+    }
+
+    #nextBtn:hover {
+      background: rgb(2, 165, 2);
+    }
+
+    #result {
+      font-size: 1.2rem;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="quiz-container">
+    <h1>🎬 Jr NTR Movie Quiz</h1>
+    <div id="quiz">
+      <p class="question" id="question"></p>
+      <div class="options" id="options"></div>
+      <button id="nextBtn" onclick="nextQuestion()">Next</button>
+      <p id="result"></p>
+    </div>
+  </div>
+
+  <script>
+    const quizData = [
+      {
+        question: "Which was Jr NTR's debut film as a lead actor?",
+        options: ["Student No.1", "Simhadri", "Ninnu Choodalani", "Aadi"],
+        answer: "Ninnu Choodalani"
+      },
+      {
+        question: "Which blockbuster established Jr NTR as a mass hero in 2003?",
+        options: ["Aadi", "Simhadri", "Yamadonga", "Temper"],
+        answer: "Simhadri"
+      },
+      {
+        question: "In which movie did Jr NTR play a dual role as brothers?",
+        options: ["Adhurs", "Janatha Garage", "Temper", "Baadshah"],
+        answer: "Adhurs"
+      },
+      {
+        question: "Who directed the movie 'Yamadonga' starring Jr NTR?",
+        options: ["S.S. Rajamouli", "Koratala Siva", "Trivikram Srinivas", "Puri Jagannadh"],
+        answer: "S.S. Rajamouli"
+      },
+      {
+        question: "Which Jr NTR movie had the popular song 'Olammi Tikka Reginda'?",
+        options: ["Simhadri", "Temper", "Janatha Garage", "Aadi"],
+        answer: "Aadi"
+      },
+      {
+        question: "Which film earned Jr NTR a Filmfare Award for Best Actor (Telugu)?",
+        options: ["Simhadri", "Yamadonga", "Janatha Garage", "Temper"],
+        answer: "Janatha Garage"
+      },
+      {
+        question: "Which movie marked Jr NTR’s comeback after a series of flops?",
+        options: ["Baadshah", "Temper", "Aravinda Sametha", "Rabhasa"],
+        answer: "Temper"
+      },
+      {
+        question: "Which 2018 Jr NTR movie was directed by Trivikram Srinivas?",
+        options: ["Janatha Garage", "Nannaku Prematho", "Aravinda Sametha Veera Raghava", "RRR"],
+        answer: "Aravinda Sametha Veera Raghava"
+      },
+      {
+        question: "Which was Jr NTR’s Bollywood debut film?",
+        options: ["Temper", "Baadshah", "RRR", "Janatha Garage"],
+        answer: "RRR"
+      },
+      {
+        question: "In 'RRR', what was Jr NTR’s character name?",
+        options: ["Komaram Bheem", "Alluri Sitarama Raju", "Bhaskar", "Veera Raghava"],
+        answer: "Komaram Bheem"
+      }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+
+    function loadQuestion() {
+      document.getElementById("result").innerText = "";
+      let q = quizData[currentQuestion];
+      document.getElementById("question").innerText = q.question;
+      
+      let optionsHTML = "";
+      q.options.forEach(opt => {
+        optionsHTML += `<button onclick="checkAnswer('${opt}')">${opt}</button>`;
+      });
+      document.getElementById("options").innerHTML = optionsHTML;
+    }
+
+    function checkAnswer(selected) {
+      let correct = quizData[currentQuestion].answer;
+      if (selected === correct) {
+        document.getElementById("result").innerText = "✅ Correct!";
+        score++;
+      } else {
+        document.getElementById("result").innerText = "❌ Wrong! Correct answer: " + correct;
+      }
+      document.getElementById("nextBtn").style.display = "inline-block";
+    }
+
+    function nextQuestion() {
+      currentQuestion++;
+      if (currentQuestion < quizData.length) {
+        loadQuestion();
+        document.getElementById("nextBtn").style.display = "none";
+      } else {
+        document.getElementById("quiz").innerHTML = `<h2>You scored ${score} out of ${quizData.length} 🎉</h2>`;
+      }
+    }
+    loadQuestion();
+  </script>
+</body>
+</html>
